@@ -3,7 +3,11 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import behindthescene from "../Assets/Banner1.jpg";
+import banner1 from "../Assets/Banner1.jpg";
+import banner2 from "../Assets/Banner2.jpg";
+import banner3 from "../Assets/Banner3.jpg";
+import banner4 from "../Assets/Banner4.jpg";
+import banner5 from "../Assets/Banner5.jpg";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596342392834";
 const SLIDE_DURATION = 2000; // 2 seconds per slide
@@ -11,9 +15,18 @@ const SWIPE_DISTANCE = 50; // minimum horizontal swipe in px
 
 // Put banner-2.jpg to banner-5.jpg in /public/banners/ (about 1600x700, landscape).
 const SLIDES = [
+    
+    {
+        id: "order",
+        src: banner1,
+        alt: "Craftora jute products",
+        title: "Turning Natural Fibers Into Beautiful Creations",
+        text: "Follow us on Facebook For more Information.",
+        gradient: "from-yellow-900 to-amber-600",
+    },
     {
         id: "bags",
-        src: behindthescene,
+        src: banner4 ,
         alt: "Handmade jute bags by Craftora",
         title: "Handmade Jute Bags",
         text: "Stylish, strong and made from natural fibers.",
@@ -21,7 +34,7 @@ const SLIDES = [
     },
     {
         id: "baskets",
-        src: "/banners/banner-2.jpg",
+        src: banner2 ,
         alt: "Eco-friendly jute baskets",
         title: "Eco-Friendly Baskets",
         text: "Sustainable storage that looks beautiful at home.",
@@ -29,7 +42,7 @@ const SLIDES = [
     },
     {
         id: "decor",
-        src: "/banners/banner-3.jpg",
+        src: banner3,
         alt: "Jute home decor",
         title: "Jute Home Décor",
         text: "Add a warm, natural touch to every room.",
@@ -37,20 +50,12 @@ const SLIDES = [
     },
     {
         id: "gifts",
-        src: "/banners/banner-4.jpg",
+        src: banner5,
         alt: "Unique handmade jute gifts",
         title: "Unique Handmade Gifts",
         text: "One-of-a-kind creations made with love.",
         gradient: "from-amber-950 to-amber-700",
-    },
-    {
-        id: "order",
-        src: "/banners/banner-5.jpg",
-        alt: "Craftora jute products",
-        title: "Turning Natural Fibers Into Beautiful Creations",
-        text: "Message us on Facebook to place your order.",
-        gradient: "from-yellow-900 to-amber-600",
-    },
+    }
 ];
 
 // Tracks the user's "reduce motion" system setting
@@ -187,7 +192,7 @@ export default function Banner() {
                                                 rel="noopener noreferrer"
                                                 className={`rounded-full border border-amber-50/70 px-5 py-2.5 text-xs font-semibold text-amber-50 transition hover:bg-amber-50/15 sm:px-6 sm:py-3 sm:text-sm ${FOCUS_RING}`}
                                             >
-                                                Order on Facebook
+                                                Follow on Facebook
                                             </a>
                                         </div>
                                     </div>
