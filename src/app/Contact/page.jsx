@@ -1,14 +1,30 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import contact from "../../Assets/Contact.jpg";
 
 const FACEBOOK_URL = "https://www.facebook.com/p/Craftora-61596342392834/";
-
-// TODO: replace these placeholders with your real details
 const EMAIL = "saymonshifat569625@gmail.com";
 const PHONE = "+880 1619050716";
-const ADDRESS = "Rampura , Dhaka, Bangladesh";
+const PHONE_DIGITS = PHONE.replace(/\D/g, "");
+const ADDRESS = "Rampura, Dhaka, Bangladesh";
 const HOURS = "Sat – Thu, 10:00 AM – 8:00 PM";
+
+const TOPICS = {
+  order: "Place an order",
+  custom: "Custom order",
+  wholesale: "Bulk / wholesale",
+  other: "Something else",
+};
+
+const FOCUS_RING =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600";
+
+const PANEL = "rounded-2xl border border-amber-900/10 bg-white shadow-sm";
+
+const INPUT =
+  "w-full rounded-xl border border-amber-900/20 bg-white px-4 py-3 text-base text-amber-950 placeholder:text-amber-900/50 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30 sm:text-sm";
 
 const Icon = ({ children }) => (
   <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -40,9 +56,9 @@ const CONTACT_CARDS = [
     ),
   },
   {
-    title: "Phone / WhatsApp",
+    title: "Phone",
     value: PHONE,
-    href: `tel:${PHONE.replace(/\s|-/g, "")}`,
+    href: `tel:+${PHONE_DIGITS}`,
     icon: (
       <Icon>
         <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
@@ -76,162 +92,155 @@ const FAQS = [
   },
 ];
 
+function Field({ id, label, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-sm font-medium">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
 export default function ContactPage() {
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  // The WhatsApp link for the last submitted message
+  const [chatUrl, setChatUrl] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus("sending");
-    // TODO: connect this to your API route, email service, or form backend.
-    setTimeout(() => {
-      setStatus("sent");
-      e.target.reset();
-    }, 800);
-  };
+    const data = new FormData(e.currentTarget);
+    const get = (key) => String(data.get(key) ?? "").trim();
 
-  const inputClass =
-    "w-full rounded-xl border border-amber-900/20 bg-white px-4 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30";
+    const text = [
+      `Name: ${get("name")}`,
+      `Contact: ${get("contact")}`,
+      `Topic: ${TOPICS[get("topic")]}`,
+      "",
+      get("message"),
+    ].join("\n");
+
+    const url = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(text)}`;
+    setChatUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <main className="bg-[#fbf6ee] text-amber-950">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-amber-900 to-amber-700 px-4 py-14 text-center text-white sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-amber-300">
-          Craftora | Handmade Jute Creations
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">Contact Us</h1>
+      <section className="relative isolate overflow-hidden px-4 pb-20 pt-16 text-center text-white sm:pb-28 sm:pt-24">
+        <Image src={contact} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" placeholder="blur" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-[#23160a]/65" />
+
+        <h1 className="text-3xl font-extrabold sm:text-5xl">Contact Us</h1>
         <p className="mx-auto mt-4 max-w-xl text-sm text-amber-50/90 sm:text-base">
-          Have a question, a custom order idea, or want to buy something?
-          We would love to hear from you.
+          Have a question, a custom order idea, or want to buy something? We would love to hear from you.
         </p>
       </section>
 
       {/* Contact cards */}
-      <section className="mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Ways to reach us" className="relative mx-auto -mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CONTACT_CARDS.map((card) => {
-            const body = (
-              <>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-900 text-amber-50">
-                  {card.icon}
-                </span>
-                <h3 className="mt-4 text-sm font-semibold uppercase tracking-wider text-amber-800">
-                  {card.title}
-                </h3>
-                <p className="mt-1 break-words text-base font-medium">{card.value}</p>
-              </>
-            );
-            const cls =
-              "flex flex-col rounded-2xl border border-amber-900/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md";
-            return card.href ? (
-              <a
-                key={card.title}
-                href={card.href}
-                {...(card.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={cls}
-              >
-                {body}
-              </a>
-            ) : (
-              <div key={card.title} className={cls}>
-                {body}
-              </div>
+            const Tag = card.href ? "a" : "div";
+            const linkProps = card.href
+              ? {
+                  href: card.href,
+                  ...(card.external && { target: "_blank", rel: "noopener noreferrer" }),
+                }
+              : {};
+            const hover = card.href
+              ? `transition hover:shadow-md motion-safe:hover:-translate-y-1 ${FOCUS_RING}`
+              : "";
+
+            return (
+              <li key={card.title}>
+                <Tag {...linkProps} className={`flex h-full flex-col p-6 ${PANEL} ${hover}`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-900 text-amber-50">
+                    {card.icon}
+                  </span>
+                  <h2 className="mt-4 text-sm font-semibold text-amber-800">{card.title}</h2>
+                  <p className="mt-1 break-words text-base font-medium">{card.value}</p>
+                </Tag>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
 
       {/* Form + side info */}
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-5 lg:px-8">
-        {/* Form */}
-        <div className="rounded-2xl border border-amber-900/10 bg-white p-6 shadow-sm sm:p-8 lg:col-span-3">
+        <div className={`p-6 sm:p-8 lg:col-span-3 ${PANEL}`}>
           <h2 className="text-2xl font-bold">Send us a message</h2>
           <p className="mt-1 text-sm text-amber-900/70">
-            Fill in the form and we will get back to you as soon as possible.
+            Fill in the form, then press send in WhatsApp to deliver it.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="name" className="mb-1 block text-sm font-medium">
-                  Your name
-                </label>
-                <input id="name" name="name" type="text" required placeholder="Your full name" className={inputClass} />
-              </div>
-              <div>
-                <label htmlFor="email" className="mb-1 block text-sm font-medium">
-                  Email or phone
-                </label>
-                <input id="email" name="contact" type="text" required placeholder="you@example.com" className={inputClass} />
-              </div>
+              <Field id="name" label="Your name">
+                <input id="name" name="name" type="text" required maxLength={80} autoComplete="name" placeholder="Your full name" className={INPUT} />
+              </Field>
+              <Field id="contact" label="Email or phone">
+                <input id="contact" name="contact" type="text" required maxLength={100} placeholder="you@example.com or 01XXXXXXXXX" className={INPUT} />
+              </Field>
             </div>
 
-            <div>
-              <label htmlFor="topic" className="mb-1 block text-sm font-medium">
-                What is this about?
-              </label>
-              <select id="topic" name="topic" className={inputClass} defaultValue="order">
-                <option value="order">Place an order</option>
-                <option value="custom">Custom order</option>
-                <option value="wholesale">Bulk / wholesale</option>
-                <option value="other">Something else</option>
+            <Field id="topic" label="What is this about?">
+              <select id="topic" name="topic" defaultValue="order" className={INPUT}>
+                {Object.entries(TOPICS).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
               </select>
-            </div>
+            </Field>
 
-            <div>
-              <label htmlFor="message" className="mb-1 block text-sm font-medium">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                required
-                placeholder="Tell us which product you are interested in..."
-                className={inputClass}
-              />
-            </div>
+            <Field id="message" label="Message">
+              <textarea id="message" name="message" rows={5} required maxLength={1000} placeholder="Tell us which product you are interested in..." className={INPUT} />
+            </Field>
 
             <button
               type="submit"
-              disabled={status === "sending"}
-              className="w-full rounded-full bg-amber-900 px-6 py-3 text-sm font-semibold text-amber-50 transition hover:bg-amber-800 disabled:opacity-60 sm:w-auto"
+              className={`w-full rounded-full bg-amber-900 px-6 py-3 text-sm font-semibold text-amber-50 transition hover:bg-amber-800 sm:w-auto ${FOCUS_RING}`}
             >
-              {status === "sending" ? "Sending..." : "Send Message"}
+              Continue on WhatsApp
             </button>
 
-            {status === "sent" && (
-              <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">
-                Thank you! Your message has been sent. We will contact you soon.
-              </p>
-            )}
+            <div role="status">
+              {chatUrl && (
+                <p className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">
+                  Your message is ready. Press send in WhatsApp to finish. If it did not open,{" "}
+                  <a href={chatUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                    open WhatsApp here
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
           </form>
         </div>
 
-        {/* Side info */}
         <aside className="space-y-6 lg:col-span-2">
           <div className="rounded-2xl bg-amber-900 p-6 text-amber-50 sm:p-8">
-            <h3 className="text-xl font-bold">Prefer to order on Facebook?</h3>
+            <h2 className="text-xl font-bold">Prefer to order on Facebook?</h2>
             <p className="mt-2 text-sm text-amber-100/90">
-              Most of our customers order by sending us a direct message. It is
-              the fastest way to get a reply.
+              Send us a direct message on our Facebook page with the product you like.
             </p>
             <a
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-block rounded-full bg-amber-50 px-6 py-3 text-sm font-semibold text-amber-950 transition hover:bg-amber-200"
+              className={`mt-5 inline-block rounded-full bg-amber-50 px-6 py-3 text-sm font-semibold text-amber-950 transition hover:bg-amber-200 ${FOCUS_RING}`}
             >
               DM to Order
             </a>
           </div>
 
-          <div className="rounded-2xl border border-amber-900/10 bg-white p-6 shadow-sm sm:p-8">
-            <h3 className="text-lg font-bold">Working hours</h3>
+          <div className={`p-6 sm:p-8 ${PANEL}`}>
+            <h2 className="text-lg font-bold">Working hours</h2>
             <p className="mt-2 text-sm text-amber-900/80">{HOURS}</p>
-            <p className="mt-4 text-sm text-amber-900/70">
-              Eco-Friendly • Unique • Made with Love
-            </p>
+            <p className="mt-4 text-sm text-amber-900/70">Eco-friendly, unique and made with love.</p>
           </div>
         </aside>
       </section>
@@ -241,13 +250,12 @@ export default function ContactPage() {
         <h2 className="text-center text-2xl font-bold">Frequently asked questions</h2>
         <div className="mt-6 space-y-3">
           {FAQS.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-xl border border-amber-900/10 bg-white p-4 shadow-sm"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+            <details key={item.q} className={`group p-4 ${PANEL}`}>
+              <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden ${FOCUS_RING}`}>
                 {item.q}
-                <span className="text-xl text-amber-800 transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-xl text-amber-800 transition-transform group-open:rotate-45">
+                  +
+                </span>
               </summary>
               <p className="mt-3 text-sm leading-relaxed text-amber-900/80">{item.a}</p>
             </details>

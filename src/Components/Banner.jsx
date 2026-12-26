@@ -44,7 +44,7 @@ const SLIDES = [
         id: "decor",
         src: banner3,
         alt: "Jute home decor",
-        title: "Jute Home Décor",
+        title: "Jute Home Decor",
         text: "Add a warm, natural touch to every room.",
         gradient: "from-stone-800 to-amber-700",
     },
