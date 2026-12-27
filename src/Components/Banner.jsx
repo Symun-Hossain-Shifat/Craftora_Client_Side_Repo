@@ -10,7 +10,7 @@ import banner4 from "../Assets/Banner4.jpg";
 import banner5 from "../Assets/Banner5.jpg";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596342392834";
-const SLIDE_DURATION = 2000; // 2 seconds per slide
+const SLIDE_DURATION = 3000; // 3 seconds per slide
 const SWIPE_DISTANCE = 50; // minimum horizontal swipe in px
 
 // Put banner-2.jpg to banner-5.jpg in /public/banners/ (about 1600x700, landscape).
