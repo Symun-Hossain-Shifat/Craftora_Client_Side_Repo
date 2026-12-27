@@ -1,3 +1,5 @@
+'use client'
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 
 const GoogleIcon = () => (
@@ -22,6 +24,23 @@ const GoogleIcon = () => (
 );
 
 export default function SignUpPage() {
+
+    const Handlesignup = async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const password = formData.get("password"); 
+
+ const { data, error } = await authClient.signUp.email({
+    name: name , // required, The name of the user.
+    email: email , // required, The email address of the user.
+    password: password, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
+     callbackURL: "/", // An optional URL to redirect to after the user signs up. 
+    
+});  
+ console.log(data, error) 
+}
     return (
         <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-100/60 to-[#fbf6ee] px-4 py-12">
             <div className="w-full max-w-md">
@@ -45,7 +64,7 @@ export default function SignUpPage() {
                     </p>
 
                     {/* Form */}
-                    <form className="mt-8 space-y-5">
+                    <form onSubmit={Handlesignup} className="mt-8 space-y-5">
                         <div>
                             <label
                                 htmlFor="name"
@@ -56,6 +75,7 @@ export default function SignUpPage() {
                             <input
                                 id="name"
                                 type="text"
+                                name="name"
                                 placeholder="Your full name"
                                 className="w-full rounded-full border border-amber-900/20 bg-white px-5 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30"
                             />
@@ -70,6 +90,7 @@ export default function SignUpPage() {
                             </label>
                             <input
                                 id="email"
+                                name="email"
                                 type="email"
                                 placeholder="you@example.com"
                                 className="w-full rounded-full border border-amber-900/20 bg-white px-5 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30"
@@ -86,6 +107,7 @@ export default function SignUpPage() {
                             <input
                                 id="password"
                                 type="password"
+                                name="password"
                                 placeholder="Create a password"
                                 className="w-full rounded-full border border-amber-900/20 bg-white px-5 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30"
                             />
