@@ -1,3 +1,5 @@
+'use client';
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 
 const GoogleIcon = () => (
@@ -21,7 +23,24 @@ const GoogleIcon = () => (
     </svg>
 );
 
-export default function SignInPage() {
+export default function SignInPage() { 
+
+
+    const handlesignin = async (e) => {
+        e.preventDefault();
+        const email = e.target.email.value;
+        const password = e.target.password.value;
+
+
+        const { data, error } = await authClient.signIn.email({
+    email: email, // required, The email address of the user.
+    password: password, // required, The password of the user. It should be at least 8 characters long and max 128 by default.
+    rememberMe: true, // If false, the user will be signed out when the browser is closed. (optional) (default: true)
+    callbackURL: "/", // An optional URL to redirect to after the user signs in. (optional)
+}); 
+
+console.log(data, error)
+    }
     return (
         <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-100/60 to-[#fbf6ee] px-4 py-12">
             <div className="w-full max-w-md">
@@ -45,7 +64,7 @@ export default function SignInPage() {
                     </p>
 
                     {/* Form */}
-                    <form className="mt-8 space-y-5">
+                    <form onSubmit={handlesignin} className="mt-8 space-y-5">
                         <div>
                             <label
                                 htmlFor="email"
@@ -56,6 +75,7 @@ export default function SignInPage() {
                             <input
                                 id="email"
                                 type="email"
+                                name="email"
                                 placeholder="you@example.com"
                                 className="w-full rounded-full border border-amber-900/20 bg-white px-5 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30"
                             />
@@ -78,6 +98,7 @@ export default function SignInPage() {
                             </div>
                             <input
                                 id="password"
+                                name="password"
                                 type="password"
                                 placeholder="Enter your password"
                                 className="w-full rounded-full border border-amber-900/20 bg-white px-5 py-3 text-sm text-amber-950 placeholder:text-amber-900/40 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/30"
