@@ -1,3 +1,6 @@
+'use client';
+
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61596342392834";
@@ -23,7 +26,14 @@ const CartIcon = ({ className = "h-5 w-5" }) => (
     </svg>
 );
 
-export default function Navbar() {
+export default function Navbar() { 
+
+  
+
+const { data: session } = authClient.useSession()  
+console.log(session?.user)
+
+
     return (
         <header className="sticky top-0 z-50 w-full border-b border-amber-900/10 bg-[#fbf6ee]/95 shadow-sm backdrop-blur">
             {/* Hidden checkbox drives the mobile search bar with CSS only (no JS) */}
@@ -79,15 +89,27 @@ export default function Navbar() {
                         className="rounded-full p-2 text-amber-900 transition-colors hover:bg-amber-900/10"
                     >
                         <CartIcon />
-                    </Link>
+                    </Link> 
 
-                    {/* Sign In */}
-                    <Link href={'/Signin'}
-
+                                   {!session?.user ? (
+                    // Sign In
+                    <Link
+                        href="/Signin"
                         className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
                     >
                         Sign In
                     </Link>
+                ) : (
+                    // Logout
+                    <button
+                        onClick={() => authClient.signOut()}
+                        className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
+                    >
+                        Logout
+                    </button>
+                )}
+
+                    
                 </div>
             </nav>
 

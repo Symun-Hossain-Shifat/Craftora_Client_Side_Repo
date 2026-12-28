@@ -39,7 +39,13 @@ export default function SignInPage() {
     callbackURL: "/", // An optional URL to redirect to after the user signs in. (optional)
 }); 
 
-console.log(data, error)
+console.log(data, error) 
+if(data) {
+    alert("Sign in successful! Redirecting to home page...");
+    window.location.href = "/";
+}else if (error) {
+    alert("Sign in failed: " + error?.message);
+}
     }
     return (
         <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-100/60 to-[#fbf6ee] px-4 py-12">
