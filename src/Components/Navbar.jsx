@@ -31,7 +31,7 @@ export default function Navbar() {
   
 
 const { data: session } = authClient.useSession()  
-console.log(session?.user)
+
 
 
     return (

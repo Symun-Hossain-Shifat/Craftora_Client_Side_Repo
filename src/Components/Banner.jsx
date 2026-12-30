@@ -181,7 +181,7 @@ export default function Banner() {
                                         </p>
                                         <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
                                             <Link
-                                                href="/shop"
+                                                href="#products"
                                                 className={`rounded-full bg-amber-50 px-5 py-2.5 text-xs font-semibold text-amber-950 transition hover:bg-amber-200 sm:px-6 sm:py-3 sm:text-sm ${FOCUS_RING}`}
                                             >
                                                 Shop Now
