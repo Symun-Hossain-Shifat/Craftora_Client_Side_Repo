@@ -40,6 +40,12 @@ export default function SignUpPage() {
     
 });  
  console.log(data, error) 
+ if(data) {
+    alert("Signup in successful! Redirecting to home page...");
+    window.location.href = "/";
+}else if (error) {
+    alert("Signup in failed: " + error?.message);
+}
 }
     return (
         <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-100/60 to-[#fbf6ee] px-4 py-12">

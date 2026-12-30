@@ -39,7 +39,7 @@ export default function SignInPage() {
     callbackURL: "/", // An optional URL to redirect to after the user signs in. (optional)
 }); 
 
-console.log(data, error) 
+
 if(data) {
     alert("Sign in successful! Redirecting to home page...");
     window.location.href = "/";
