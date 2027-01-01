@@ -79,7 +79,7 @@ const handleLogout = async () => {
 
                     {/* Wishlist */}
                     <Link
-                        href="/wishlist"
+                        href="/Wishlist"
                         aria-label="Wishlist"
                         className="rounded-full p-2 text-amber-900 transition-colors hover:bg-amber-900/10"
                     >
@@ -88,7 +88,7 @@ const handleLogout = async () => {
 
                     {/* Cart */}
                     <Link
-                        href="/cart"
+                        href="/Cart"
                         aria-label="Cart"
                         className="rounded-full p-2 text-amber-900 transition-colors hover:bg-amber-900/10"
                     >
@@ -104,7 +104,7 @@ const handleLogout = async () => {
                     </button>
                 ) : session?.user?.role === "Admin" ? (
                    <Link
-                        href="/admin"
+                        href="/Admin"
                         className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
                     >
                         Admin Panel
