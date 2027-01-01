@@ -31,6 +31,7 @@ export default function Navbar() {
   
 
 const { data: session } = authClient.useSession()  
+console.log(session?.user)
 const handleLogout = async () => {
 
         await authClient.signOut();
@@ -94,24 +95,29 @@ const handleLogout = async () => {
                         <CartIcon />
                     </Link> 
 
-                                   {!session?.user ? (
-                    // Sign In
-                    <Link
-                        href="/Signin"
-                        className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
-                    >
-                        Sign In
-                    </Link>
-                ) : (
-                    // Logout
+                                  {session?.user?.role === "User" ? (
                     <button
                         onClick={handleLogout}
                         className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
                     >
                         Logout
                     </button>
-                )}
-
+                ) : session?.user?.role === "Admin" ? (
+                   <Link
+                        href="/admin"
+                        className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
+                    >
+                        Admin Panel
+                    </Link>
+                ) : !session?.user ? (
+                    <Link
+                        href="/Signin"
+                        className="ml-1 rounded-full bg-amber-900 px-3 py-2 text-xs font-semibold text-amber-50 transition hover:bg-amber-800 sm:px-4 sm:text-sm"
+                    >
+                        Sign In
+                    </Link>
+                ) : null}
+                
                     
                 </div>
             </nav>

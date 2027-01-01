@@ -12,4 +12,19 @@ export const auth = betterAuth({
    emailAndPassword: { 
     enabled: true, 
   }, 
+   user: {
+        additionalFields: {
+            role: {
+                defaultValue: 'User',
+            },
+
+            isBlocked: {
+                defaultValue: false
+            },
+            createdAt: {
+                defaultValue: new Date()
+            }
+
+        },
+    }
 });
